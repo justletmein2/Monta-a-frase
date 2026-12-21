@@ -1,0 +1,17 @@
+{
+  "name": "Monta a Frase",
+  "short_name": "Monta a Frase",
+  "description": "As mesmas palavras, em outra ordem: quem monta mais frases diferentes?",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#b07cf5",
+  "theme_color": "#6c5ce7",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

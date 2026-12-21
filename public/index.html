@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#6c5ce7">
+<title>Monta a Frase</title>
+<meta name="description" content="Jogo de frases multiplayer: as mesmas palavras em ordens diferentes pra formar sentidos diferentes.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Monta a Frase">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monta a Frase">
+<meta property="og:title" content="Monta a Frase 🧩 Bora jogar?">
+<meta property="og:description" content="As mesmas palavras, em outra ordem. Quem monta mais frases?">
+<meta property="og:image" content="https://justletmein2.github.io/monta-a-frase/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://justletmein2.github.io/monta-a-frase/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="jogo.css">
+</head>
+<body>
+<div class="ceu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="sons">
+  <button id="btnTema" class="redondo" aria-label="Tema escuro">🌙</button>
+  <button id="btnMusica" class="redondo" aria-label="Música">🎵</button>
+  <button id="btnEfeitos" class="redondo" aria-label="Efeitos sonoros">🔔</button>
+</div>
+
+<!-- INÍCIO -->
+<section id="telaInicio" class="tela ativa">
+  <h1 class="logo-monta" aria-label="Monta a Frase"><span id="logoLinha" aria-hidden="true"><b class="peca" style="--c:#ff7eb6">MONTA</b><b class="peca amarela" style="--c:#ffdf3d">A</b><b class="peca" style="--c:#5ad1ff">FRASE</b></span></h1>
+  <p class="sub">As <b>mesmas palavras</b>, em outra ordem.<br>Quantas frases diferentes você acha?</p>
+
+  <div class="cartao perfil-card">
+    <div class="perfil-resumo">
+      <button id="btnEditar" class="avatar-btn" aria-label="Personalizar meu boneco"></button>
+      <div class="perfil-info">
+        <div id="tagResumo" class="tag-resumo">—</div>
+        <div class="nivel-linha"><span id="nivelResumo" class="nivel">Nv 1</span><div class="xp"><div id="xpBarra"></div></div></div>
+        <button id="btnEditar2" class="mini">✏️ Personalizar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cartao">
+    <button id="btnSalaFixa" class="botao roxo" hidden>💜 Entrar na sala CALU</button>
+    <button id="btnCriar" class="botao rosa">✨ Criar sala</button>
+    <div id="blocoCodigo">
+      <div class="ou">ou entre numa sala</div>
+      <div class="linha-codigo">
+        <input id="codigo" maxlength="4" placeholder="CÓDIGO" aria-label="Código da sala" autocapitalize="characters" autocomplete="off">
+        <button id="btnEntrar" class="botao azul">Entrar</button>
+      </div>
+    </div>
+    <button id="btnSolo" class="botao verde">🤖 Treinar com o robô</button>
+  </div>
+  <p id="erroInicio" class="erro" role="alert"></p>
+
+  <details class="regras">
+    <summary>Como jogar?</summary>
+    <ul>
+      <li>Arraste ou toque nas palavras pra montar a frase. Tem que usar <b>todas</b>.</li>
+      <li>Cada <b>sentido novo</b> vale 1 ponto. Se só você achou, vale 2. Mudar a ordem sem mudar o sentido não conta.</li>
+      <li>São <b>6 rodadas de 40 segundos</b>. Todo mundo recebe as mesmas palavras.</li>
+      <li>Você tem <b>4 cartas bônus</b>, que são opcionais. Junte uma às palavras pra achar mais frases: ela fica presa à rodada em que você usar.</li>
+      <li>No final, dá pra <b>discordar</b> de até 3 frases dos outros. A frase cai se a maioria de quem não fez ela discordar.</li>
+      <li>Modo Atrapalhar: da 3ª rodada em diante, quem estiver em último escolhe alguém pra atrapalhar.</li>
+    </ul>
+  </details>
+  <a id="linkHub" class="voltarHub" href="../">🎮 Outros jogos</a>
+</section>
+
+<!-- SALA DE ESPERA -->
+<section id="telaSala" class="tela">
+  <div class="cartao" id="cartaoCodigo">
+    <div class="rotulo">Código da sala</div>
+    <div id="codigoSala" class="codigo-grande">----</div>
+    <button id="btnCompartilhar" class="botao amarelo">📲 Chamar a galera</button>
+  </div>
+  <div class="cartao" id="cartaoJogadores">
+    <div class="rotulo">Jogadores <span id="qtdJog"></span></div>
+    <ul id="listaJog" class="lista-jog"></ul>
+  </div>
+  <div class="cartao">
+    <label class="chave">
+      <input type="checkbox" id="chkFamilia">
+      <span class="trilho"></span>
+      <span>Modo família <small>(sem palavrão nem sacanagem)</small></span>
+    </label>
+    <label class="chave" id="linhaAtrapalhar">
+      <input type="checkbox" id="chkAtrapalhar">
+      <span class="trilho"></span>
+      <span>Atrapalhar 😈 <small>(da 3ª rodada em diante, quem estiver em último ganha poderes pra atrapalhar os outros)</small></span>
+    </label>
+  </div>
+  <button id="btnComecar" class="botao rosa enorme">🚀 Começar!</button>
+  <p id="esperando" class="sub">Esperando quem criou a sala começar…</p>
+  <button id="btnSairSala" class="link">Sair</button>
+</section>
+
+<!-- JOGO -->
+<section id="telaJogo" class="tela">
+  <div class="topo-jogo">
+    <div class="tempo"><div id="barraTempo" class="barra"></div><span id="txtTempo">40</span></div>
+    <div class="meus-pontos"><span id="txtRodada">1/6</span></div>
+  </div>
+  <div id="placarVivo" class="placar-vivo"></div>
+  <div id="avisoEspectador" class="aviso-espectador" hidden>👀 Partida em andamento: você entra na próxima!</div>
+  <div class="achadas-linha"><b id="txtAchadas">0 frases</b><div id="achadas"></div><span id="meusPontos" hidden>0</span></div>
+  <div id="mesaWrap" class="tabuleiro-wrap">
+    <div id="mesa" class="mesa">
+      <div id="painel" class="mesa-painel"><div class="mesa-linha" aria-label="Sua frase"></div><div id="msg" class="mesa-msg" role="status"></div></div>
+      <div class="mesa-acoes"><button id="btnLimpar" class="botao mesa-limpar">Limpar</button><button id="btnVale" class="botao verde" disabled>Vale!</button></div>
+      <div class="mesa-bandeja" aria-label="Palavras"></div>
+      <div id="txtCartas" class="mesa-rotulo"></div>
+      <div class="mesa-cartas" aria-label="Cartas bônus"></div>
+    </div>
+    <div id="contagem" class="mesa-cobre" hidden><b id="contagemN">3</b><span id="contagemSub"></span></div>
+  </div>
+  <button id="btnSairJogo" class="link">Sair</button>
+</section>
+
+<!-- RECAPITULAÇÃO -->
+<section id="telaRecap" class="tela">
+  <div class="recap-cab"><div id="recapSecao" class="recap-secao"></div><div id="recapPalavras" class="recap-palavras"></div></div>
+  <div id="recapPalco" class="fr-lista"></div>
+  <p id="recapAviso" class="sub"></p>
+  <div id="recapCtl" class="recap-ctl"><button id="btnVoltaPag" class="botao amarelo" aria-label="Rodada anterior">◀</button><button id="btnProxPag" class="botao rosa">Próxima ▶</button></div>
+  <p id="recapEspera" class="sub" hidden>O anfitrião passa as páginas</p>
+  <div id="reacoes" class="reacoes" aria-label="Reações"></div>
+</section>
+
+<!-- QUEM GANHOU -->
+<section id="telaFesta" class="tela"><div id="festa" class="recap-palco"></div></section>
+
+<!-- RESULTADO -->
+<section id="telaFim" class="tela">
+  <h2 class="titulo-fim">🏁 Fim de jogo!</h2>
+  <div id="podio" class="podio"></div>
+  <div id="ganhos" class="cartao ganhos" hidden></div>
+  <div id="ranking" class="cartao ranking"></div>
+  <div class="cartao" id="cartaoRecusadas" hidden>
+    <div class="rotulo">Frases que o jogo recusou</div>
+    <p class="nota-rec">Alguma dessas estava certa? Copie e mande pro Lucas, que o jogo aprende.</p>
+    <div id="recusadas" class="recusadas"></div>
+    <button id="btnCopiar" class="botao azul">Copiar lista</button>
+  </div>
+  <button id="btnDeNovo" class="botao rosa enorme">🔁 Jogar de novo</button>
+  <button id="btnConfigSala" class="botao amarelo">⚙️ Mudar o número ou a sala</button>
+  <p id="esperandoNovo" class="sub">Esperando quem criou a sala começar outra…</p>
+  <button id="btnSairFim" class="link">Voltar ao início</button>
+</section>
+
+<div id="poderSheet" class="poder-sheet" hidden role="dialog" aria-label="Escolha quem atrapalhar">
+  <div class="poder-topo">
+    <span id="poderIcone" class="poder-icone">🧊</span>
+    <div class="poder-info">
+      <b>😈 Você tá em último! Use <span id="poderNome"></span> em:</b>
+      <small id="poderDesc"></small>
+    </div>
+  </div>
+  <div id="poderAlvos" class="poder-alvos"></div>
+  <div class="poder-tempo"><div id="poderBarra"></div></div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<div id="confete" class="confete" aria-hidden="true"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,901 @@
+Verificação do Vira Frase: cada grupo com 4 frases de sentidos diferentes, todas com as mesmas palavras.
+
+1. o síndico multou o carro da manicure
+   1) o síndico multou o carro da manicure
+   2) o carro da manicure multou o síndico
+   3) o síndico da manicure multou o carro
+   4) o carro multou o síndico da manicure
+
+2. o garçom derrubou o vinho da noiva
+   1) o garçom derrubou o vinho da noiva
+   2) o vinho da noiva derrubou o garçom
+   3) o garçom da noiva derrubou o vinho
+   4) o vinho derrubou o garçom da noiva
+
+3. a gata roubou a sardinha do pescador
+   1) a gata roubou a sardinha do pescador
+   2) a sardinha do pescador roubou a gata
+   3) a gata do pescador roubou a sardinha
+   4) a sardinha roubou a gata do pescador
+
+4. o chefe demitiu o primo da secretária
+   1) o chefe demitiu o primo da secretária
+   2) o primo da secretária demitiu o chefe
+   3) o chefe da secretária demitiu o primo
+   4) o primo demitiu o chefe da secretária
+
+5. a cobra engoliu a galinha do fazendeiro
+   1) a cobra engoliu a galinha do fazendeiro
+   2) a galinha do fazendeiro engoliu a cobra
+   3) a cobra do fazendeiro engoliu a galinha
+   4) a galinha engoliu a cobra do fazendeiro
+
+6. o hamster mordeu o dedo do veterinário
+   1) o hamster mordeu o dedo do veterinário
+   2) o veterinário mordeu o dedo do hamster
+   3) o hamster do veterinário mordeu o dedo
+   4) o dedo do veterinário mordeu o hamster
+
+7. a pizza atropelou a moto do entregador
+   1) a pizza atropelou a moto do entregador
+   2) a moto do entregador atropelou a pizza
+   3) a pizza do entregador atropelou a moto
+   4) a moto atropelou a pizza do entregador
+
+8. o porteiro trancou o cachorro do advogado
+   1) o porteiro trancou o cachorro do advogado
+   2) o cachorro do advogado trancou o porteiro
+   3) o advogado trancou o cachorro do porteiro
+   4) o porteiro do advogado trancou o cachorro
+
+9. a cunhada criticou a lasanha da sogra
+   1) a cunhada criticou a lasanha da sogra
+   2) a sogra criticou a lasanha da cunhada
+   3) a lasanha da sogra criticou a cunhada
+   4) a cunhada da sogra criticou a lasanha
+
+10. o pombo sujou o terno do noivo
+   1) o pombo sujou o terno do noivo
+   2) o noivo sujou o terno do pombo
+   3) o terno do noivo sujou o pombo
+   4) o pombo do noivo sujou o terno
+
+11. a vaca lambeu a careca do fazendeiro
+   1) a vaca lambeu a careca do fazendeiro
+   2) a careca do fazendeiro lambeu a vaca
+   3) a vaca do fazendeiro lambeu a careca
+   4) a careca lambeu a vaca do fazendeiro
+
+12. o padeiro queimou o pão do delegado
+   1) o padeiro queimou o pão do delegado
+   2) o delegado queimou o pão do padeiro
+   3) o pão do delegado queimou o padeiro
+   4) o padeiro do delegado queimou o pão
+
+13. a girafa comeu a peruca da atriz
+   1) a girafa comeu a peruca da atriz
+   2) a atriz comeu a peruca da girafa
+   3) a peruca da atriz comeu a girafa
+   4) a girafa da atriz comeu a peruca
+
+14. o macaco roubou o celular do turista
+   1) o macaco roubou o celular do turista
+   2) o turista roubou o celular do macaco
+   3) o celular do turista roubou o macaco
+   4) o macaco do turista roubou o celular
+
+15. a diarista escondeu a chave da patroa
+   1) a diarista escondeu a chave da patroa
+   2) a patroa escondeu a chave da diarista
+   3) a chave da patroa escondeu a diarista
+   4) a diarista da patroa escondeu a chave
+
+16. a formiga carregou a coxinha da madrinha
+   1) a formiga carregou a coxinha da madrinha
+   2) a coxinha da madrinha carregou a formiga
+   3) a madrinha carregou a coxinha da formiga
+   4) a formiga da madrinha carregou a coxinha
+
+17. o urubu levou o chapéu do coronel
+   1) o urubu levou o chapéu do coronel
+   2) o coronel levou o chapéu do urubu
+   3) o chapéu do urubu levou o coronel
+   4) o urubu do coronel levou o chapéu
+
+18. a abelha picou a orelha da juíza
+   1) a abelha picou a orelha da juíza
+   2) a juíza picou a orelha da abelha
+   3) a orelha da juíza picou a abelha
+   4) a abelha da juíza picou a orelha
+
+19. o pastel queimou a língua do turista
+   1) o pastel queimou a língua do turista
+   2) o turista queimou a língua do pastel
+   3) a língua do turista queimou o pastel
+   4) o pastel do turista queimou a língua
+
+20. o gambá perfumou o carro do delegado
+   1) o gambá perfumou o carro do delegado
+   2) o delegado perfumou o carro do gambá
+   3) o carro do delegado perfumou o gambá
+   4) o gambá do delegado perfumou o carro
+
+21. a cabeleireira cortou a franja da atriz
+   1) a cabeleireira cortou a franja da atriz
+   2) a atriz cortou a franja da cabeleireira
+   3) a franja da atriz cortou a cabeleireira
+   4) a cabeleireira da atriz cortou a franja
+
+22. o polvo roubou o boné do mergulhador
+   1) o polvo roubou o boné do mergulhador
+   2) o mergulhador roubou o boné do polvo
+   3) o boné do mergulhador roubou o polvo
+   4) o polvo do mergulhador roubou o boné
+
+23. o tucano bicou o sorvete do frentista
+   1) o tucano bicou o sorvete do frentista
+   2) o frentista bicou o sorvete do tucano
+   3) o sorvete do tucano bicou o frentista
+   4) o tucano do frentista bicou o sorvete
+
+24. a capivara roubou a boia da surfista
+   1) a capivara roubou a boia da surfista
+   2) a surfista roubou a boia da capivara
+   3) a boia da surfista roubou a capivara
+   4) a capivara da surfista roubou a boia
+
+25. o chefe garante que a estagiária também mente
+   1) o chefe garante que a estagiária também mente
+   2) a estagiária garante que o chefe também mente
+   3) o chefe também garante que a estagiária mente
+   4) a estagiária também garante que o chefe mente
+
+26. a manicure contou que o marido nunca chora
+   1) a manicure contou que o marido nunca chora
+   2) o marido contou que a manicure nunca chora
+   3) a manicure nunca contou que o marido chora
+   4) o marido nunca contou que a manicure chora
+
+27. meu sogro acha que minha cunhada ainda namora
+   1) meu sogro acha que minha cunhada ainda namora
+   2) minha cunhada acha que meu sogro ainda namora
+   3) meu sogro ainda acha que minha cunhada namora
+   4) minha cunhada ainda acha que meu sogro namora
+
+28. o médico disse que a enfermeira quase desmaiou
+   1) o médico disse que a enfermeira quase desmaiou
+   2) a enfermeira disse que o médico quase desmaiou
+   3) o médico quase disse que a enfermeira desmaiou
+   4) a enfermeira quase disse que o médico desmaiou
+
+29. a cartomante previu que o cliente nunca casa
+   1) a cartomante previu que o cliente nunca casa
+   2) o cliente previu que a cartomante nunca casa
+   3) a cartomante nunca previu que o cliente casa
+   4) o cliente nunca previu que a cartomante casa
+
+30. a fofoqueira espalhou que o pedreiro nunca paga
+   1) a fofoqueira espalhou que o pedreiro nunca paga
+   2) o pedreiro espalhou que a fofoqueira nunca paga
+   3) a fofoqueira nunca espalhou que o pedreiro paga
+   4) o pedreiro nunca espalhou que a fofoqueira paga
+
+31. o barbeiro jura que a cantora também desafina
+   1) o barbeiro jura que a cantora também desafina
+   2) a cantora jura que o barbeiro também desafina
+   3) o barbeiro também jura que a cantora desafina
+   4) a cantora também jura que o barbeiro desafina
+
+32. o veterinário pensa que meu jabuti ainda fala
+   1) o veterinário pensa que meu jabuti ainda fala
+   2) meu jabuti pensa que o veterinário ainda fala
+   3) o veterinário ainda pensa que meu jabuti fala
+   4) meu jabuti ainda pensa que o veterinário fala
+
+33. a nutricionista descobriu que o cozinheiro nunca come
+   1) a nutricionista descobriu que o cozinheiro nunca come
+   2) o cozinheiro descobriu que a nutricionista nunca come
+   3) a nutricionista nunca descobriu que o cozinheiro come
+   4) o cozinheiro nunca descobriu que a nutricionista come
+
+34. o técnico confessou que o goleiro quase chorou
+   1) o técnico confessou que o goleiro quase chorou
+   2) o goleiro confessou que o técnico quase chorou
+   3) o técnico quase confessou que o goleiro chorou
+   4) o goleiro quase confessou que o técnico chorou
+
+35. minha avó acredita que meu tio nunca erra
+   1) minha avó acredita que meu tio nunca erra
+   2) meu tio acredita que minha avó nunca erra
+   3) minha avó nunca acredita que meu tio erra
+   4) meu tio nunca acredita que minha avó erra
+
+36. a delegada desconfia que o carteiro também lê
+   1) a delegada desconfia que o carteiro também lê
+   2) o carteiro desconfia que a delegada também lê
+   3) a delegada também desconfia que o carteiro lê
+   4) o carteiro também desconfia que a delegada lê
+
+37. o síndico avisou que o porteiro já fugiu
+   1) o síndico avisou que o porteiro já fugiu
+   2) o porteiro avisou que o síndico já fugiu
+   3) o síndico já avisou que o porteiro fugiu
+   4) o porteiro já avisou que o síndico fugiu
+
+38. a astronauta acha que o marciano não existe
+   1) a astronauta acha que o marciano não existe
+   2) o marciano acha que a astronauta não existe
+   3) a astronauta não acha que o marciano existe
+   4) o marciano não acha que a astronauta existe
+
+39. o chefe acha que só eu trabalho
+   1) o chefe acha que só eu trabalho
+   2) só o chefe acha que eu trabalho
+   3) o chefe só acha que eu trabalho
+   4) o chefe acha que eu só trabalho
+
+40. minha sogra pensa que só eu bebo
+   1) minha sogra pensa que só eu bebo
+   2) só minha sogra pensa que eu bebo
+   3) minha sogra só pensa que eu bebo
+   4) minha sogra pensa que eu só bebo
+
+41. ninguém me avisou que ele te odeia
+   1) ninguém me avisou que ele te odeia
+   2) ninguém te avisou que ele me odeia
+   3) ele me avisou que ninguém te odeia
+   4) ele te avisou que ninguém me odeia
+
+42. o meteorologista garante que a chuva nunca vem
+   1) o meteorologista garante que a chuva nunca vem
+   2) a chuva garante que o meteorologista nunca vem
+   3) o meteorologista nunca garante que a chuva vem
+   4) a chuva nunca garante que o meteorologista vem
+
+43. o jardineiro jura que a planta também conversa
+   1) o jardineiro jura que a planta também conversa
+   2) a planta jura que o jardineiro também conversa
+   3) o jardineiro também jura que a planta conversa
+   4) a planta também jura que o jardineiro conversa
+
+44. a síndica descobriu que o elevador também canta
+   1) a síndica descobriu que o elevador também canta
+   2) o elevador descobriu que a síndica também canta
+   3) a síndica também descobriu que o elevador canta
+   4) o elevador também descobriu que a síndica canta
+
+45. o mordomo garante que a condessa nunca dorme
+   1) o mordomo garante que a condessa nunca dorme
+   2) a condessa garante que o mordomo nunca dorme
+   3) o mordomo nunca garante que a condessa dorme
+   4) a condessa nunca garante que o mordomo dorme
+
+46. a recepcionista avisou que o dentista também atrasou
+   1) a recepcionista avisou que o dentista também atrasou
+   2) o dentista avisou que a recepcionista também atrasou
+   3) a recepcionista também avisou que o dentista atrasou
+   4) o dentista também avisou que a recepcionista atrasou
+
+47. o galo cantou quando o vigia dormiu
+   1) o galo cantou quando o vigia dormiu
+   2) o vigia cantou quando o galo dormiu
+   3) o galo dormiu quando o vigia cantou
+   4) o vigia dormiu quando o galo cantou
+
+48. a noiva desmaiou quando o padrinho discursou
+   1) a noiva desmaiou quando o padrinho discursou
+   2) o padrinho desmaiou quando a noiva discursou
+   3) a noiva discursou quando o padrinho desmaiou
+   4) o padrinho discursou quando a noiva desmaiou
+
+49. a vizinha gritou quando o rato apareceu
+   1) a vizinha gritou quando o rato apareceu
+   2) o rato gritou quando a vizinha apareceu
+   3) a vizinha apareceu quando o rato gritou
+   4) o rato apareceu quando a vizinha gritou
+
+50. o gerente riu quando a cliente chorou
+   1) o gerente riu quando a cliente chorou
+   2) a cliente riu quando o gerente chorou
+   3) o gerente chorou quando a cliente riu
+   4) a cliente chorou quando o gerente riu
+
+51. meu cunhado dançou quando minha avó caiu
+   1) meu cunhado dançou quando minha avó caiu
+   2) minha avó dançou quando meu cunhado caiu
+   3) meu cunhado caiu quando minha avó dançou
+   4) minha avó caiu quando meu cunhado dançou
+
+52. a geladeira apitou quando o mordomo espirrou
+   1) a geladeira apitou quando o mordomo espirrou
+   2) o mordomo apitou quando a geladeira espirrou
+   3) a geladeira espirrou quando o mordomo apitou
+   4) o mordomo espirrou quando a geladeira apitou
+
+53. o motorista buzinou quando a velhinha atravessou
+   1) o motorista buzinou quando a velhinha atravessou
+   2) a velhinha buzinou quando o motorista atravessou
+   3) o motorista atravessou quando a velhinha buzinou
+   4) a velhinha atravessou quando o motorista buzinou
+
+54. o porteiro acordou quando o ladrão saiu
+   1) o porteiro acordou quando o ladrão saiu
+   2) o ladrão acordou quando o porteiro saiu
+   3) o porteiro saiu quando o ladrão acordou
+   4) o ladrão saiu quando o porteiro acordou
+
+55. a plateia dormiu quando o palestrante falou
+   1) a plateia dormiu quando o palestrante falou
+   2) o palestrante dormiu quando a plateia falou
+   3) a plateia falou quando o palestrante dormiu
+   4) o palestrante falou quando a plateia dormiu
+
+56. o cachorro uivou quando a soprano cantou
+   1) o cachorro uivou quando a soprano cantou
+   2) a soprano uivou quando o cachorro cantou
+   3) o cachorro cantou quando a soprano uivou
+   4) a soprano cantou quando o cachorro uivou
+
+57. o vizinho aplaudiu quando o síndico tropeçou
+   1) o vizinho aplaudiu quando o síndico tropeçou
+   2) o síndico aplaudiu quando o vizinho tropeçou
+   3) o vizinho tropeçou quando o síndico aplaudiu
+   4) o síndico tropeçou quando o vizinho aplaudiu
+
+58. a juíza bocejou quando o advogado gritou
+   1) a juíza bocejou quando o advogado gritou
+   2) o advogado bocejou quando a juíza gritou
+   3) a juíza gritou quando o advogado bocejou
+   4) o advogado gritou quando a juíza bocejou
+
+59. o gato pulou quando o pepino apareceu
+   1) o gato pulou quando o pepino apareceu
+   2) o pepino pulou quando o gato apareceu
+   3) o gato apareceu quando o pepino pulou
+   4) o pepino apareceu quando o gato pulou
+
+60. o hóspede gritou quando a camareira entrou
+   1) o hóspede gritou quando a camareira entrou
+   2) a camareira gritou quando o hóspede entrou
+   3) o hóspede entrou quando a camareira gritou
+   4) a camareira entrou quando o hóspede gritou
+
+61. o lobisomem uivou quando a vampira sorriu
+   1) o lobisomem uivou quando a vampira sorriu
+   2) a vampira uivou quando o lobisomem sorriu
+   3) o lobisomem sorriu quando a vampira uivou
+   4) a vampira sorriu quando o lobisomem uivou
+
+62. o cantor desafinou quando a plateia aplaudiu
+   1) o cantor desafinou quando a plateia aplaudiu
+   2) a plateia desafinou quando o cantor aplaudiu
+   3) o cantor aplaudiu quando a plateia desafinou
+   4) a plateia aplaudiu quando o cantor desafinou
+
+63. a cigarra cantou quando a formiga trabalhou
+   1) a cigarra cantou quando a formiga trabalhou
+   2) a formiga cantou quando a cigarra trabalhou
+   3) a cigarra trabalhou quando a formiga cantou
+   4) a formiga trabalhou quando a cigarra cantou
+
+64. o rato que assustou o gato sumiu
+   1) o rato que assustou o gato sumiu
+   2) o gato que assustou o rato sumiu
+   3) o rato que sumiu assustou o gato
+   4) o gato que sumiu assustou o rato
+
+65. a vizinha que xingou o síndico mudou
+   1) a vizinha que xingou o síndico mudou
+   2) o síndico que xingou a vizinha mudou
+   3) a vizinha que mudou xingou o síndico
+   4) o síndico que mudou xingou a vizinha
+
+66. a lagartixa que assustou a faxineira desmaiou
+   1) a lagartixa que assustou a faxineira desmaiou
+   2) a faxineira que assustou a lagartixa desmaiou
+   3) a lagartixa que desmaiou assustou a faxineira
+   4) a faxineira que desmaiou assustou a lagartixa
+
+67. o porco que fugiu do açougueiro voltou
+   1) o porco que fugiu do açougueiro voltou
+   2) o açougueiro que fugiu do porco voltou
+   3) o porco que voltou fugiu do açougueiro
+   4) o açougueiro que voltou fugiu do porco
+
+68. o sapo que beijou a bruxa casou
+   1) o sapo que beijou a bruxa casou
+   2) a bruxa que beijou o sapo casou
+   3) o sapo que casou beijou a bruxa
+   4) a bruxa que casou beijou o sapo
+
+69. o vizinho que odeia o gato miou
+   1) o vizinho que odeia o gato miou
+   2) o gato que odeia o vizinho miou
+   3) o vizinho que miou odeia o gato
+   4) o gato que miou odeia o vizinho
+
+70. a sereia que hipnotizou o pescador afundou
+   1) a sereia que hipnotizou o pescador afundou
+   2) o pescador que hipnotizou a sereia afundou
+   3) a sereia que afundou hipnotizou o pescador
+   4) o pescador que afundou hipnotizou a sereia
+
+71. o mágico que serrou a assistente desmaiou
+   1) o mágico que serrou a assistente desmaiou
+   2) a assistente que serrou o mágico desmaiou
+   3) o mágico que desmaiou serrou a assistente
+   4) a assistente que desmaiou serrou o mágico
+
+72. o cliente que reclamou do garçom tropeçou
+   1) o cliente que reclamou do garçom tropeçou
+   2) o garçom que reclamou do cliente tropeçou
+   3) o cliente que tropeçou reclamou do garçom
+   4) o garçom que tropeçou reclamou do cliente
+
+73. o pinguim que seguiu o turista escorregou
+   1) o pinguim que seguiu o turista escorregou
+   2) o turista que seguiu o pinguim escorregou
+   3) o pinguim que escorregou seguiu o turista
+   4) o turista que escorregou seguiu o pinguim
+
+74. o carteiro que viu o fantasma correu
+   1) o carteiro que viu o fantasma correu
+   2) o fantasma que viu o carteiro correu
+   3) o carteiro que correu viu o fantasma
+   4) o fantasma que correu viu o carteiro
+
+75. o cliente elogiou o garçom que dançou
+   1) o cliente elogiou o garçom que dançou
+   2) o garçom elogiou o cliente que dançou
+   3) o cliente que dançou elogiou o garçom
+   4) o garçom que dançou elogiou o cliente
+
+76. o bode que comeu meu jardim fugiu
+   1) o bode que comeu meu jardim fugiu
+   2) o bode que fugiu comeu meu jardim
+   3) meu bode que comeu o jardim fugiu
+   4) meu bode que fugiu comeu o jardim
+
+77. a chefe que demitiu a fofoqueira chorou
+   1) a chefe que demitiu a fofoqueira chorou
+   2) a fofoqueira que demitiu a chefe chorou
+   3) a chefe que chorou demitiu a fofoqueira
+   4) a fofoqueira que chorou demitiu a chefe
+
+78. o fiscal que multou o feirante sumiu
+   1) o fiscal que multou o feirante sumiu
+   2) o feirante que multou o fiscal sumiu
+   3) o fiscal que sumiu multou o feirante
+   4) o feirante que sumiu multou o fiscal
+
+79. o juiz que expulsou o goleiro chorou
+   1) o juiz que expulsou o goleiro chorou
+   2) o goleiro que expulsou o juiz chorou
+   3) o juiz que chorou expulsou o goleiro
+   4) o goleiro que chorou expulsou o juiz
+
+80. o pirata que enganou o capitão afundou
+   1) o pirata que enganou o capitão afundou
+   2) o capitão que enganou o pirata afundou
+   3) o pirata que afundou enganou o capitão
+   4) o capitão que afundou enganou o pirata
+
+81. a madrinha dançou com o tio do noivo
+   1) a madrinha dançou com o tio do noivo
+   2) a madrinha dançou com o noivo do tio
+   3) o tio dançou com a madrinha do noivo
+   4) o noivo dançou com a madrinha do tio
+
+82. a vizinha jantou com o marido da manicure
+   1) a vizinha jantou com o marido da manicure
+   2) a manicure jantou com o marido da vizinha
+   3) o marido jantou com a vizinha da manicure
+   4) o marido jantou com a manicure da vizinha
+
+83. o cunhado cozinhou para a amiga da sogra
+   1) o cunhado cozinhou para a amiga da sogra
+   2) a sogra cozinhou para o cunhado da amiga
+   3) a amiga cozinhou para o cunhado da sogra
+   4) a amiga da sogra cozinhou para o cunhado
+
+84. o patrão mentiu para o sócio do barbeiro
+   1) o patrão mentiu para o sócio do barbeiro
+   2) o barbeiro mentiu para o sócio do patrão
+   3) o sócio do patrão mentiu para o barbeiro
+   4) o sócio do barbeiro mentiu para o patrão
+
+85. o gato miou para o papagaio do pirata
+   1) o gato miou para o papagaio do pirata
+   2) o papagaio miou para o gato do pirata
+   3) o papagaio do pirata miou para o gato
+   4) o gato do pirata miou para o papagaio
+
+86. o padeiro piscou para a irmã do açougueiro
+   1) o padeiro piscou para a irmã do açougueiro
+   2) o açougueiro piscou para a irmã do padeiro
+   3) a irmã do padeiro piscou para o açougueiro
+   4) a irmã do açougueiro piscou para o padeiro
+
+87. a síndica gritou com o marido da secretária
+   1) a síndica gritou com o marido da secretária
+   2) a secretária gritou com o marido da síndica
+   3) o marido da síndica gritou com a secretária
+   4) o marido da secretária gritou com a síndica
+
+88. a vizinha emprestou o namorado para a amiga
+   1) a vizinha emprestou o namorado para a amiga
+   2) a amiga emprestou o namorado para a vizinha
+   3) a vizinha emprestou a amiga para o namorado
+   4) a amiga emprestou a vizinha para o namorado
+
+89. o cachorro só trouxe o chinelo do vizinho
+   1) o cachorro só trouxe o chinelo do vizinho
+   2) só o cachorro trouxe o chinelo do vizinho
+   3) o cachorro do vizinho só trouxe o chinelo
+   4) só o cachorro do vizinho trouxe o chinelo
+
+90. a cozinheira acenou para o motorista da patroa
+   1) a cozinheira acenou para o motorista da patroa
+   2) a patroa acenou para o motorista da cozinheira
+   3) o motorista da patroa acenou para a cozinheira
+   4) o motorista da cozinheira acenou para a patroa
+
+91. o garçom careca serviu o cliente
+   1) o garçom careca serviu o cliente
+   2) o garçom serviu o cliente careca
+   3) o cliente careca serviu o garçom
+   4) o cliente serviu o garçom careca
+
+92. a cozinheira bêbada temperou a salada
+   1) a cozinheira bêbada temperou a salada
+   2) a cozinheira temperou a salada bêbada
+   3) a salada bêbada temperou a cozinheira
+   4) a salada temperou a cozinheira bêbada
+
+93. o dentista nervoso atendeu o cantor
+   1) o dentista nervoso atendeu o cantor
+   2) o dentista atendeu o cantor nervoso
+   3) o cantor nervoso atendeu o dentista
+   4) o cantor atendeu o dentista nervoso
+
+94. o bombeiro valente salvou o padeiro
+   1) o bombeiro valente salvou o padeiro
+   2) o bombeiro salvou o padeiro valente
+   3) o padeiro valente salvou o bombeiro
+   4) o padeiro salvou o bombeiro valente
+
+95. o leão faminto encarou o turista
+   1) o leão faminto encarou o turista
+   2) o leão encarou o turista faminto
+   3) o turista faminto encarou o leão
+   4) o turista encarou o leão faminto
+
+96. a girafa curiosa lambeu a turista
+   1) a girafa curiosa lambeu a turista
+   2) a girafa lambeu a turista curiosa
+   3) a turista curiosa lambeu a girafa
+   4) a turista lambeu a girafa curiosa
+
+97. o vizinho invejoso elogiou o churrasqueiro
+   1) o vizinho invejoso elogiou o churrasqueiro
+   2) o vizinho elogiou o churrasqueiro invejoso
+   3) o churrasqueiro invejoso elogiou o vizinho
+   4) o churrasqueiro elogiou o vizinho invejoso
+
+98. o porteiro sonolento ignorou o entregador
+   1) o porteiro sonolento ignorou o entregador
+   2) o porteiro ignorou o entregador sonolento
+   3) o entregador sonolento ignorou o porteiro
+   4) o entregador ignorou o porteiro sonolento
+
+99. a sogra ciumenta seguiu a cunhada
+   1) a sogra ciumenta seguiu a cunhada
+   2) a sogra seguiu a cunhada ciumenta
+   3) a cunhada ciumenta seguiu a sogra
+   4) a cunhada seguiu a sogra ciumenta
+
+100. o pitbull medroso lambeu o carteiro
+   1) o pitbull medroso lambeu o carteiro
+   2) o pitbull lambeu o carteiro medroso
+   3) o carteiro medroso lambeu o pitbull
+   4) o carteiro lambeu o pitbull medroso
+
+101. o gerente preguiçoso demitiu o vigia
+   1) o gerente preguiçoso demitiu o vigia
+   2) o gerente demitiu o vigia preguiçoso
+   3) o vigia preguiçoso demitiu o gerente
+   4) o vigia demitiu o gerente preguiçoso
+
+102. meu tio careca imitou meu avô
+   1) meu tio careca imitou meu avô
+   2) meu tio imitou meu avô careca
+   3) meu avô careca imitou meu tio
+   4) meu avô imitou meu tio careca
+
+103. a modelo elegante empurrou a estilista
+   1) a modelo elegante empurrou a estilista
+   2) a modelo empurrou a estilista elegante
+   3) a estilista elegante empurrou a modelo
+   4) a estilista empurrou a modelo elegante
+
+104. o fantasma educado assustou o mordomo
+   1) o fantasma educado assustou o mordomo
+   2) o fantasma assustou o mordomo educado
+   3) o mordomo educado assustou o fantasma
+   4) o mordomo assustou o fantasma educado
+
+105. o ladrão gentil assaltou o banqueiro
+   1) o ladrão gentil assaltou o banqueiro
+   2) o ladrão assaltou o banqueiro gentil
+   3) o banqueiro gentil assaltou o ladrão
+   4) o banqueiro assaltou o ladrão gentil
+
+106. o pato bravo bicou o jardineiro
+   1) o pato bravo bicou o jardineiro
+   2) o pato bicou o jardineiro bravo
+   3) o jardineiro bravo bicou o pato
+   4) o jardineiro bicou o pato bravo
+
+107. o estagiário confuso treinou o diretor
+   1) o estagiário confuso treinou o diretor
+   2) o estagiário treinou o diretor confuso
+   3) o diretor confuso treinou o estagiário
+   4) o diretor treinou o estagiário confuso
+
+108. o ciclista distraído atropelou o pedestre
+   1) o ciclista distraído atropelou o pedestre
+   2) o ciclista atropelou o pedestre distraído
+   3) o pedestre distraído atropelou o ciclista
+   4) o pedestre atropelou o ciclista distraído
+
+109. a vendedora simpática enganou a advogada
+   1) a vendedora simpática enganou a advogada
+   2) a vendedora enganou a advogada simpática
+   3) a advogada simpática enganou a vendedora
+   4) a advogada enganou a vendedora simpática
+
+110. o urso preguiçoso abraçou o lenhador
+   1) o urso preguiçoso abraçou o lenhador
+   2) o urso abraçou o lenhador preguiçoso
+   3) o lenhador preguiçoso abraçou o urso
+   4) o lenhador abraçou o urso preguiçoso
+
+111. a bruxa vaidosa enfeitiçou a princesa
+   1) a bruxa vaidosa enfeitiçou a princesa
+   2) a bruxa enfeitiçou a princesa vaidosa
+   3) a princesa vaidosa enfeitiçou a bruxa
+   4) a princesa enfeitiçou a bruxa vaidosa
+
+112. o papagaio fofoqueiro imitou o mordomo
+   1) o papagaio fofoqueiro imitou o mordomo
+   2) o papagaio imitou o mordomo fofoqueiro
+   3) o mordomo fofoqueiro imitou o papagaio
+   4) o mordomo imitou o papagaio fofoqueiro
+
+113. só o vizinho ouviu a briga do casal
+   1) só o vizinho ouviu a briga do casal
+   2) o vizinho só ouviu a briga do casal
+   3) só o casal ouviu a briga do vizinho
+   4) o casal só ouviu a briga do vizinho
+
+114. ela só ri quando ele chora
+   1) ela só ri quando ele chora
+   2) só ela ri quando ele chora
+   3) ela ri quando só ele chora
+   4) ele só ri quando ela chora
+
+115. minha tia só canta quando meu tio bebe
+   1) minha tia só canta quando meu tio bebe
+   2) meu tio só canta quando minha tia bebe
+   3) só minha tia canta quando meu tio bebe
+   4) minha tia canta quando só meu tio bebe
+
+116. o cachorro só late quando o gato dorme
+   1) o cachorro só late quando o gato dorme
+   2) o gato só late quando o cachorro dorme
+   3) só o cachorro late quando o gato dorme
+   4) o cachorro late quando só o gato dorme
+
+117. a gata só mia quando a dona canta
+   1) a gata só mia quando a dona canta
+   2) a dona só mia quando a gata canta
+   3) só a gata mia quando a dona canta
+   4) a gata mia quando só a dona canta
+
+118. a costureira só canta quando o alfaiate dança
+   1) a costureira só canta quando o alfaiate dança
+   2) o alfaiate só canta quando a costureira dança
+   3) só a costureira canta quando o alfaiate dança
+   4) a costureira canta quando só o alfaiate dança
+
+119. só o caseiro viu o fantasma do sítio
+   1) só o caseiro viu o fantasma do sítio
+   2) o caseiro só viu o fantasma do sítio
+   3) só o fantasma viu o caseiro do sítio
+   4) o fantasma só viu o caseiro do sítio
+
+120. ele me ama mas ela te odeia
+   1) ele me ama mas ela te odeia
+   2) ele te ama mas ela me odeia
+   3) ela me ama mas ele te odeia
+   4) ela te ama mas ele me odeia
+
+121. ela nunca me mandou te ligar
+   1) ela nunca me mandou te ligar
+   2) ela nunca te mandou me ligar
+   3) ela me mandou nunca te ligar
+   4) ela te mandou nunca me ligar
+
+122. a enfermeira viu o paciente quase cair
+   1) a enfermeira viu o paciente quase cair
+   2) o paciente viu a enfermeira quase cair
+   3) a enfermeira quase viu o paciente cair
+   4) o paciente quase viu a enfermeira cair
+
+123. só o garçom ouviu a cantora desafinar
+   1) só o garçom ouviu a cantora desafinar
+   2) o garçom só ouviu a cantora desafinar
+   3) só a cantora ouviu o garçom desafinar
+   4) a cantora só ouviu o garçom desafinar
+
+124. só o médico mandou o paciente correr
+   1) só o médico mandou o paciente correr
+   2) o médico só mandou o paciente correr
+   3) só o paciente mandou o médico correr
+   4) o paciente só mandou o médico correr
+
+125. só minha gerente deixou meu colega sair cedo
+   1) só minha gerente deixou meu colega sair cedo
+   2) minha gerente só deixou meu colega sair cedo
+   3) só meu colega deixou minha gerente sair cedo
+   4) minha gerente deixou só meu colega sair cedo
+
+126. bia quer casar mas léo precisa fugir
+   1) bia quer casar mas léo precisa fugir
+   2) léo quer casar mas bia precisa fugir
+   3) bia quer fugir mas léo precisa casar
+   4) léo quer fugir mas bia precisa casar
+
+127. ele odeia dançar mas ela adora cantar
+   1) ele odeia dançar mas ela adora cantar
+   2) ela odeia dançar mas ele adora cantar
+   3) ele odeia cantar mas ela adora dançar
+   4) ela odeia cantar mas ele adora dançar
+
+128. zeca quer dançar mas rita prefere dormir
+   1) zeca quer dançar mas rita prefere dormir
+   2) rita quer dançar mas zeca prefere dormir
+   3) zeca quer dormir mas rita prefere dançar
+   4) rita quer dormir mas zeca prefere dançar
+
+129. vovô quer pescar mas vovó manda varrer
+   1) vovô quer pescar mas vovó manda varrer
+   2) vovó quer pescar mas vovô manda varrer
+   3) vovô quer varrer mas vovó manda pescar
+   4) vovó quer varrer mas vovô manda pescar
+
+130. tonho adora nadar mas marta prefere correr
+   1) tonho adora nadar mas marta prefere correr
+   2) marta adora nadar mas tonho prefere correr
+   3) tonho adora correr mas marta prefere nadar
+   4) marta adora correr mas tonho prefere nadar
+
+131. * o amante descobriu que o marido também broxa
+   1) o amante descobriu que o marido também broxa
+   2) o marido descobriu que o amante também broxa
+   3) o amante também descobriu que o marido broxa
+   4) o marido também descobriu que o amante broxa
+
+132. * o padrinho bêbado vomitou no noivo
+   1) o padrinho bêbado vomitou no noivo
+   2) o padrinho vomitou no noivo bêbado
+   3) o noivo bêbado vomitou no padrinho
+   4) o noivo vomitou no padrinho bêbado
+
+133. * caralho a amante beijou a esposa do corno
+   1) caralho a amante beijou a esposa do corno
+   2) caralho a esposa beijou a amante do corno
+   3) caralho a esposa do corno beijou a amante
+   4) caralho a amante do corno beijou a esposa
+
+134. * o ricardão fugiu pelado quando o corno chegou
+   1) o ricardão fugiu pelado quando o corno chegou
+   2) o corno fugiu pelado quando o ricardão chegou
+   3) o ricardão fugiu quando o corno pelado chegou
+   4) o corno fugiu quando o ricardão pelado chegou
+
+135. * minha sogra jura que meu sogro ainda aguenta
+   1) minha sogra jura que meu sogro ainda aguenta
+   2) meu sogro jura que minha sogra ainda aguenta
+   3) minha sogra ainda jura que meu sogro aguenta
+   4) meu sogro ainda jura que minha sogra aguenta
+
+136. * o encanador peidou no colchão do patrão
+   1) o encanador peidou no colchão do patrão
+   2) o patrão peidou no colchão do encanador
+   3) o patrão do encanador peidou no colchão
+   4) o encanador do patrão peidou no colchão
+
+137. * o noivo roncou quando a noiva gemeu
+   1) o noivo roncou quando a noiva gemeu
+   2) a noiva roncou quando o noivo gemeu
+   3) o noivo gemeu quando a noiva roncou
+   4) a noiva gemeu quando o noivo roncou
+
+138. * porra o chefe pegou a secretária do diretor
+   1) porra o chefe pegou a secretária do diretor
+   2) porra o diretor pegou a secretária do chefe
+   3) porra a secretária do chefe pegou o diretor
+   4) porra o chefe do diretor pegou a secretária
+
+139. * minha ex jura que meu dentista também finge
+   1) minha ex jura que meu dentista também finge
+   2) meu dentista jura que minha ex também finge
+   3) minha ex também jura que meu dentista finge
+   4) meu dentista também jura que minha ex finge
+
+140. * só o padrinho pegou a noiva no motel
+   1) só o padrinho pegou a noiva no motel
+   2) o padrinho só pegou a noiva no motel
+   3) só a noiva pegou o padrinho no motel
+   4) a noiva só pegou o padrinho no motel
+
+141. * o cunhado cagou no banheiro do síndico
+   1) o cunhado cagou no banheiro do síndico
+   2) o síndico cagou no banheiro do cunhado
+   3) o síndico do cunhado cagou no banheiro
+   4) o cunhado do síndico cagou no banheiro
+
+142. * o primo cheirou o pum da madrinha
+   1) o primo cheirou o pum da madrinha
+   2) o pum da madrinha cheirou o primo
+   3) o primo da madrinha cheirou o pum
+   4) o pum cheirou o primo da madrinha
+
+143. * a madrinha bêbada agarrou a cozinheira
+   1) a madrinha bêbada agarrou a cozinheira
+   2) a madrinha agarrou a cozinheira bêbada
+   3) a cozinheira bêbada agarrou a madrinha
+   4) a cozinheira agarrou a madrinha bêbada
+
+144. * o sogro flagrou o genro pelado no motel
+   1) o sogro flagrou o genro pelado no motel
+   2) o genro flagrou o sogro pelado no motel
+   3) o sogro pelado flagrou o genro no motel
+   4) o genro pelado flagrou o sogro no motel
+
+145. * só o porteiro ouviu a síndica gemer
+   1) só o porteiro ouviu a síndica gemer
+   2) o porteiro só ouviu a síndica gemer
+   3) só a síndica ouviu o porteiro gemer
+   4) a síndica só ouviu o porteiro gemer
+
+146. * ela quer transar mas ele precisa cagar
+   1) ela quer transar mas ele precisa cagar
+   2) ele quer transar mas ela precisa cagar
+   3) ela quer cagar mas ele precisa transar
+   4) ele quer cagar mas ela precisa transar
+
+147. * o amante escondeu a cueca do marido
+   1) o amante escondeu a cueca do marido
+   2) o marido escondeu a cueca do amante
+   3) o amante do marido escondeu a cueca
+   4) a cueca do amante escondeu o marido
+
+148. * meu sogro tomou o remédio azul da vizinha
+   1) meu sogro tomou o remédio azul da vizinha
+   2) meu sogro azul tomou o remédio da vizinha
+   3) meu sogro tomou o remédio da vizinha azul
+   4) o remédio azul da vizinha tomou meu sogro
+
+149. * a viúva elogiou a linguiça da padeira
+   1) a viúva elogiou a linguiça da padeira
+   2) a padeira elogiou a linguiça da viúva
+   3) a linguiça da padeira elogiou a viúva
+   4) a linguiça da viúva elogiou a padeira
+
+150. * o cunhado entrou quando o primo pelado peidou
+   1) o cunhado entrou quando o primo pelado peidou
+   2) o primo entrou quando o cunhado pelado peidou
+   3) o cunhado pelado entrou quando o primo peidou
+   4) o primo pelado entrou quando o cunhado peidou

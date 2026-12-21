@@ -1,0 +1,67 @@
+/* Monta a Frase: o que é só deste jogo (o resto vem do style.css, igual ao Fecha Conta) */
+.peca { border: 0; display: inline-grid; place-items: center; min-width: 46px; height: 48px; padding: 0 13px; border-radius: 15px; background: var(--c); color: #fff; font: 800 22px/1 'Baloo 2', system-ui, sans-serif; text-shadow: 0 2px 0 rgba(0,0,0,.22); box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 3px 0 rgba(0,0,0,.25); touch-action: none; white-space: nowrap; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.peca:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+.peca.amarela { color: #2b1d5c; text-shadow: none; }
+.peca.carta { background: #fffaf0; color: #a3104c; text-shadow: none; height: 42px; padding: 0 12px; font-size: 18px; box-shadow: inset 0 0 0 3px var(--rosa), 0 3px 0 rgba(0,0,0,.25); }
+
+/* título */
+.logo-monta { margin: 60px auto 4px; padding: 18px 20px; width: fit-content; background: #3d2b9e; border-radius: 26px; box-shadow: 0 0 0 4px #5541bd, 0 12px 0 rgba(43,29,92,.35); transform: rotate(-2deg); line-height: 1; }
+#logoLinha { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(66vw, 262px); }
+.logo-monta .peca { font-size: clamp(32px, 10vw, 40px); height: 60px; padding: 0 14px; border-radius: 18px; touch-action: auto; }
+[data-tema="escuro"] .logo-monta, [data-tema="escuro"] .mesa-painel, [data-tema="escuro"] .mesa-cobre { background: #0f0b22; }
+
+/* partida */
+.achadas-linha { display: flex; gap: 8px; align-items: baseline; background: var(--papel); border-radius: 18px; padding: 5px 14px; height: 34px; overflow: hidden; line-height: 24px; }
+.achadas-linha > b { flex: none; color: #6c5ce7; font-size: 15px; } #achadas { min-width: 0; font-weight: 700; font-size: 16px; } #achadas div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-tema="escuro"] .achadas-linha { background: #2e2656; } [data-tema="escuro"] .achadas-linha > b { color: #c9bfff; }
+.mesa { display: flex; flex-direction: column; gap: 10px; }
+.mesa.girado { transform: rotate(var(--giro)); } .mesa.rodopiando { transition: transform 1.05s cubic-bezier(.2,.7,.3,1); }
+.mesa-painel { background: #3d2b9e; border-radius: 26px; padding: 12px; box-shadow: 0 0 0 4px #5541bd, 0 8px 0 rgba(43,29,92,.35); }
+.mesa-painel.boa { animation: mesaBoa .45s; } .mesa-painel.ruim { animation: mesaRuim .35s; }
+@keyframes mesaBoa { 40% { transform: scale(1.03); box-shadow: 0 0 0 8px var(--verde); } }
+@keyframes mesaRuim { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.mesa-linha { position: relative; min-height: 178px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px; border-radius: 16px; border: 3px dashed rgba(255,255,255,.3); padding: 8px; }
+.mesa-painel.mira .mesa-linha { border-color: var(--amarelo); }
+.mesa-linha:empty::before { content: 'Arraste as palavras pra cá'; color: #d8d0ff; font-size: 18px; font-weight: 700; }
+.mesa-msg { min-height: 26px; margin-top: 6px; text-align: center; color: #fff; font-weight: 700; font-size: 16px; line-height: 26px; }
+.mesa-msg.ok { color: #7dffb2; } .mesa-msg.erro { color: #ffd0da; } .mesa-msg.atacado { color: #ffe14d; }
+.mesa-acoes { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 4px; }
+.mesa-acoes .botao { min-height: 46px; padding-block: 6px; } .mesa-acoes .verde { color: #08381d; text-shadow: none; }
+.mesa-limpar { background: #fffaf0; color: #2b1d5c; text-shadow: none; }
+.mesa-bandeja { min-height: 104px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 8px; padding-top: 4px; }
+.mesa-cartas { min-height: 42px; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.mesa-rotulo { color: #fff; font-weight: 700; font-size: 15px; text-align: center; line-height: 1.2; }
+.casa { position: relative; border-radius: 15px; } .casa.vazia { background: rgba(43,29,92,.22); }
+.casa .molde { visibility: hidden; } .casa .peca:not(.molde) { position: absolute; inset: 0; padding: 0; }
+.peca.arrastada { opacity: 0; } .mesa-linha .peca.arrastada { position: absolute; }
+.peca.fantasma { opacity: .3; } .peca.voando { position: fixed; z-index: 30; margin: 0; pointer-events: none; box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 14px 18px rgba(0,0,0,.4); }
+.peca.mastigada { filter: blur(3px) saturate(.4); transform: scale(.7, .5) rotate(calc(var(--rot, 20deg) / 4)); opacity: .55; transition: filter .3s, transform .3s; }
+.peca.regenera { animation: regenera .8s ease-out; }
+.mesa.tremendo .peca { animation: pecaTreme .16s var(--td, 0s) infinite alternate ease-in-out; }
+@keyframes pecaTreme { from { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)); } to { transform: translate(calc(var(--tx) * -1), calc(var(--ty) * -1)) rotate(calc(var(--tr) * -1)); } }
+.mesa-cobre { position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 26px; background: #3d2b9e; color: #fff; font-size: 24px; font-weight: 800; }
+.mesa-cobre b { font-size: 110px; line-height: 1; color: var(--amarelo); }
+mark { background: #ffe14d; color: #2b1d5c; border-radius: 6px; padding: 0 4px; }
+
+/* recapitulação */
+.recap-cab { min-height: 44px; padding-right: 142px; color: #fff; } .recap-cab .recap-secao { text-align: left; line-height: 44px; font-size: 22px; }
+.recap-palavras { margin-right: -142px; font-weight: 700; font-size: 17px; line-height: 1.3; }
+.fr-lista { display: flex; flex-direction: column; gap: 8px; }
+.fr { background: var(--papel); border-radius: 18px; padding: 10px 12px; box-shadow: 0 3px 0 rgba(43,29,92,.22); display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 6px 10px; align-items: center; animation: entra .35s backwards; }
+.fr-quem { display: flex; } .fr-quem > * + * { margin-left: -14px; }
+.fr-txt { display: flex; flex-direction: column; line-height: 1.25; } .fr-txt small { font-size: 13px; font-weight: 700; color: #6b5da0; } .fr-txt b { font-size: 18px; } .fr-txt em { font-style: normal; font-size: 14px; font-weight: 700; color: #a3104c; }
+.fr-pts { font-weight: 800; font-size: 20px; color: #0c7a41; }
+.fr.caiu { background: #ffd9df; } .fr.caiu .fr-txt b { text-decoration: line-through; } .fr.caiu .fr-pts { color: #b3123a; }
+.discordo { grid-column: 2 / -1; justify-self: start; min-height: 42px; border: 0; padding: 4px 14px; border-radius: 14px; background: #ffe3ec; color: #a3104c; font-weight: 800; font-size: 16px; }
+.discordo.on { background: #fff; } .discordo:disabled { opacity: .45; }
+.fr-extra { background: rgba(43,29,92,.4); color: #fff; border-radius: 16px; padding: 10px 14px; font-size: 16px; line-height: 1.4; }
+[data-tema="escuro"] .fr:not(.caiu) { background: #2e2656; } [data-tema="escuro"] .fr:not(.caiu) small { color: #b3a6ff; } [data-tema="escuro"] .fr:not(.caiu) em { color: #ff9dbb; } [data-tema="escuro"] .fr:not(.caiu) .fr-pts { color: #7dffb2; } [data-tema="escuro"] .fr.caiu { color: #2b1d5c; }
+#telaRecap .recap-ctl { margin-top: auto; flex-wrap: nowrap; } #telaRecap .recap-ctl .botao { font-size: 20px; min-height: 50px; } #btnProxPag { flex: 1; }
+#telaFesta { justify-content: center; } #festa { flex: 1; }
+.fim-frases { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; font-size: 16px; line-height: 1.3; } .fim-frases b { color: #0c7a41; } .fim-frases .caiu { text-decoration: line-through; opacity: .7; }
+[data-tema="escuro"] .fim-frases b { color: #7dffb2; }
+.nota-rec { margin: 0; font-size: 15px; line-height: 1.35; } .recusadas { font-size: 16px; line-height: 1.4; -webkit-user-select: text; user-select: text; }
+@media (max-height: 740px) {
+  #telaJogo { gap: 7px; } .mesa { gap: 8px; } .mesa-rotulo { display: none; }
+  .peca { height: 42px; font-size: 20px; padding: 0 11px; } .peca.carta { height: 38px; font-size: 17px; } .mesa-linha { min-height: 158px; } .mesa-painel { padding: 9px; } .mesa-bandeja { min-height: 92px; } .mesa-cartas { min-height: 38px; }
+}
