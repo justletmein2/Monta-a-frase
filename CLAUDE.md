@@ -10,4 +10,5 @@
 - `partida.js`: sorteio, cartas, conferência, votos e pontos (sem tela); `mesa.js`: arrastar e tocar; `main.js`: telas e fluxo; `jogo.css`: estilo próprio (`style.css` é cópia do Fecha Conta).
 - `efeitos.js`, `net.js`, `audio.js` são cópias adaptadas do Fecha Conta. Boneco e editor vêm direto de `/forma-palavras/js/`. Ainda sem música gravada (`ARQ_PARTIDA` vazio em `audio.js` = sintetizador).
 - Firebase: projeto do Forma Palavras, caminho `montafrase/rooms`. Regras em `regras-firebase.txt` (só o bloco; NÃO pedir pra colar arquivo inteiro de outro repositório: a senha da Palhetada só existe no Console).
+- O endereço tem M maiúsculo: https://justletmein2.github.io/Monta-a-frase/ (minúsculo dá 404).
 - Sala fixa CALU. Teste: pasta com `monta-a-frase/` e `forma-palavras/` (as `public/`) lado a lado, `?local=1&tempo=12` em duas abas.
