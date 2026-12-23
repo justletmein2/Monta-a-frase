@@ -346,7 +346,7 @@ async function iniciarPartida(m) {
     toast('Você voltou pra partida! Suas frases estão salvas 👍');
   } else {
     S.chaves = 0;
-    if (S.modo === 'online' && !espectador) net.atualizarEu(S.code, { ...meuPublico(), round: S.round, score: 0, count: 0, frases: null, contra: null, mao: S.mao.join(','), ataque: null, online: true }).catch(() => {});
+    if (S.modo === 'online' && !espectador) net.atualizarEu(S.code, { ...meuPublico(), round: S.round, score: 0, count: 0, frases: null, contra: null, pronto: null, mao: S.mao.join(','), ataque: null, online: true }).catch(() => {});
   }
   mesa.travar(true); mesa.setPalavras([], []); atualizarAchadas();
   $('txtRodada').textContent = `1/${RODADAS}`; $('txtTempo').textContent = S.seg; $('barraTempo').style.transform = ''; $('barraTempo').parentElement.classList.remove('acabando');
@@ -505,7 +505,7 @@ function tique() {
     }
   }
   if (S.fase === 'espera' && t >= S.startAt + S.dur * 1000 + (S.modo === 'online' ? GRACA_RECAP : 1200)) comecarRecap();
-  if (S.fase === 'recap') { if ((S.meta.recap?.pag || 0) >= RODADAS) irPraFesta(); }
+  if (S.fase === 'recap') { if ((S.meta.recap?.pag || 0) >= RODADAS) irPraFesta(); else cuidarDaPagina(t); }
   if (S.fase === 'campeao') rodarFesta(t - (S.meta.recap?.em || 0));
 }
 setInterval(tique, 50); // (e não requestAnimationFrame) pra andar mesmo com a aba em segundo plano
@@ -518,7 +518,7 @@ function acabouTempo() {
 }
 
 // =====================================================================
-// RECAPITULAÇÃO: uma página por rodada. O anfitrião passa as páginas e todo mundo vê a mesma;
+// RECAPITULAÇÃO: uma página por rodada, a mesma pra todo mundo. Ela passa quando todos tocam em "Pronto";
 // quem não fez a frase pode discordar, e ela cai se a maioria dos outros discordar.
 // =====================================================================
 function participantes() {
@@ -537,11 +537,12 @@ function participantes() {
 }
 function comecarRecap() {
   S.contra = S.modo === 'online' ? { ...(S.players[net.meuId()]?.round === S.round ? S.players[net.meuId()]?.contra : {}) } : {};
+  S.pronto = S.players[net.meuId()]?.pronto || ''; S.passou = null;
   S.fase = 'recap'; montarReacoes(); desenharRecap(); mostrar('telaRecap');
 }
 const pagina = () => Math.min(S.meta.recap?.pag || 0, RODADAS - 1);
 function desenharRecap() {
-  const js = S.jog = participantes(), A = S.apuracao = apurar(js), pag = pagina(), eu = meuId(), host = souHost(), jog = id => js.find(j => j.id === id) || {};
+  const js = S.jog = participantes(), A = S.apuracao = apurar(js), pag = pagina(), eu = meuId(), jog = id => js.find(j => j.id === id) || {};
   const nova = S.pagVista !== pag; if (nova) { S.pagVista = pag; som.sfx('whoosh'); scrollTo(0, 0); }
   const votei = Object.keys(S.contra).length, sobram = MAX_DISCORDA - votei;
   $('recapSecao').textContent = `Rodada ${pag + 1} de ${RODADAS}`;
@@ -550,21 +551,21 @@ function desenharRecap() {
   const nomes = ids => ids.map(id => (id === eu ? 'você' : esc(jog(id).name))).join(', ').replace(/, ([^,]*)$/, ' e $1').replace(/^você/, 'Você');
   const cartoes = ideias.map((x, i) => {
     const textos = [...new Set(x.autores.map(a => fraseHTML(a.f)))], minha = x.autores.some(a => a.id === eu), votou = !!S.contra[x.chave];
-    const obs = x.votos.length ? `${nomes(x.votos)} ${x.votos.length > 1 ? 'discordaram' : 'discordou'}${x.caiu || x.precisa < 2 ? '' : ` · faltam ${x.precisa - x.votos.length} pra cair`}` : '';
+    const firme = x.precisa > x.outros; // gente demais fez a mesma: não tem como cair
+    const conta = firme || js.length < 3 ? '' : `👎 ${x.votos.length} de ${x.precisa} pra cair`;
+    const obs = [x.votos.length ? `${nomes(x.votos)} ${x.votos.length > 1 ? 'discordaram' : 'discordou'}` : '', x.caiu ? '' : conta].filter(Boolean).join(' · ');
     return `<div class="fr ${x.caiu ? 'caiu' : ''} ${x.vale === 2 ? 'so' : ''}" style="animation-delay:${nova ? i * 90 : -2000}ms">
       <span class="fr-quem">${x.autores.map(a => avatarSVG(jog(a.id).look, 38)).join('')}</span>
       <div class="fr-txt"><small>${nomes(x.autores.map(a => a.id))}</small>${textos.map(t => `<b>${t}</b>`).join('')}${obs ? `<em>${obs}</em>` : ''}</div>
       <span class="fr-pts">${x.caiu ? '0' : '+' + x.vale}</span>
-      ${!minha && !S.espectador ? `<button class="discordo ${votou ? 'on' : ''}" data-k="${x.chave}" ${!votou && !sobram ? 'disabled' : ''}>${votou ? '↩️ Desfazer' : '👎 Discordo'}</button>` : ''}</div>`;
+      ${!minha && !firme && !S.espectador ? `<button class="discordo ${votou ? 'on' : ''}" data-k="${x.chave}" ${!votou && !sobram ? 'disabled' : ''}>${votou ? '↩️ Desfazer' : '👎 Discordo'}</button>` : ''}</div>`;
   });
   const vistas = new Set(ideias.map(x => x.ideia)), sobra = melhoresDe(S.grupos[pag]).filter(x => !vistas.has(x[1])).slice(0, 3);
   if (!ideias.length) cartoes.push('<div class="fr-extra"><b>Ninguém montou nenhuma 😱</b></div>');
   if (sobra.length) cartoes.push(`<div class="fr-extra"><b>Ninguém viu:</b>${sobra.map(x => `<div>${esc(arrumar(x[0].split(' ')).join(' '))}</div>`).join('')}</div>`);
   $('recapPalco').innerHTML = cartoes.join('');
   $('recapAviso').textContent = S.espectador ? '' : sobram ? `Você ainda pode discordar ${sobram} ${sobram === 1 ? 'vez' : 'vezes'} nesta partida` : `Você já usou suas ${MAX_DISCORDA} discordâncias`;
-  $('recapCtl').hidden = !host; $('recapEspera').hidden = host;
-  $('btnVoltaPag').disabled = pag === 0;
-  $('btnProxPag').textContent = pag + 1 < RODADAS ? 'Próxima ▶' : '🏆 Ver quem ganhou';
+  desenharProntos();
 }
 $('recapPalco').onclick = e => {
   const k = e.target.closest('.discordo')?.dataset.k; if (!k || S.fase !== 'recap') return;
@@ -572,12 +573,45 @@ $('recapPalco').onclick = e => {
   if (S.modo === 'online') net.votar(S.code, k, !!S.contra[k]).catch(() => toast('Conexão fraca… tenta de novo'));
   desenharRecap();
 };
+
+// ---------- todo mundo pronto? ----------
+// Cada um marca "Pronto"; quando todos marcam, a página passa. Com a maioria pronta, começa uma contagem (ninguém trava o jogo).
+// O aparelho do anfitrião só grava a virada no banco: ele não decide nada.
+const ESPERA_MAIORIA = 15000, ESPERA_DUPLA = 30000; // em dupla, "maioria" não existe: o primeiro pronto dá 30 s pro outro
+const marcaPronto = () => `${S.round}:${pagina()}`;
+function prontos() {
+  const l = jogadoresDaRodada().filter(p => p.online || p.id === net.meuId()).filter(p => p.id !== net.meuId() || !S.espectador);
+  return { total: l.length, sim: l.filter(p => (p.id === net.meuId() ? S.pronto : p.pronto) === marcaPronto()), nao: l.filter(p => (p.id === net.meuId() ? S.pronto : p.pronto) !== marcaPronto()) };
+}
 function irPag(pag) {
   const recap = { pag, em: agora() };
-  if (S.modo === 'online') net.atualizarMeta(S.code, { recap }).catch(() => toast('Conexão fraca… tenta de novo')); else { S.meta.recap = recap; if (pag < RODADAS) desenharRecap(); }
+  if (S.modo === 'online') return net.atualizarMeta(S.code, { recap });
+  S.meta.recap = recap; if (pag < RODADAS) desenharRecap();
 }
-$('btnVoltaPag').onclick = () => irPag(Math.max(0, pagina() - 1));
-$('btnProxPag').onclick = () => irPag(pagina() + 1);
+function desenharProntos() {
+  const ultima = pagina() + 1 >= RODADAS, b = $('btnProxPag'), av = $('recapEspera');
+  if (S.modo !== 'online') { av.hidden = true; b.disabled = false; b.textContent = ultima ? '🏆 Ver quem ganhou' : 'Próxima ▶'; return; }
+  const { total, sim, nao } = prontos(), eu = S.pronto === marcaPronto(), lim = S.meta.recap?.limite, seg = lim ? Math.max(0, Math.ceil((lim - agora()) / 1000)) : null;
+  $('recapCtl').hidden = S.espectador;
+  b.disabled = eu; b.textContent = eu ? '✅ Pronto!' : ultima ? '✅ Pronto pra ver quem ganhou' : '✅ Pronto';
+  const txt = [`Prontos: ${sim.length} de ${total}`, sim.length && nao.length ? `falta ${nao.map(p => (p.id === net.meuId() ? 'você' : p.name)).join(', ')}` : '', seg != null && nao.length ? `passa em ${seg} s` : ''].filter(Boolean).join(' · ');
+  av.hidden = false; if (av.textContent !== txt) av.textContent = txt;
+}
+function cuidarDaPagina(t) {
+  if (S.modo !== 'online') return;
+  desenharProntos();
+  if (!souHost()) return;
+  const { total, sim, nao } = prontos(), lim = S.meta.recap?.limite, pag = pagina();
+  const grava = (chave, dados) => { if (S.passou === chave) return; S.passou = chave; net.atualizarMeta(S.code, { recap: dados }).catch(() => { S.passou = null; }); };
+  if ((total && !nao.length) || (lim && t >= lim)) grava(`v${pag}`, { pag: pag + 1, em: t });
+  else if (!lim && (!total || sim.length > total / 2 || (total === 2 && sim.length === 1))) grava(`l${pag}`, { pag, em: S.meta.recap?.em || t, limite: t + (total === 2 ? ESPERA_DUPLA : ESPERA_MAIORIA) });
+}
+$('btnProxPag').onclick = () => {
+  if (S.modo !== 'online') { irPag(pagina() + 1); return; }
+  S.pronto = marcaPronto(); som.sfx('good', 1);
+  net.atualizarEu(S.code, { pronto: S.pronto }).catch(() => { S.pronto = ''; toast('Conexão fraca… tenta de novo'); });
+  desenharProntos();
+};
 
 // ---------- quem ganhou ----------
 function irPraFesta() { S.fase = 'campeao'; S.campeaoVisto = false; $('festa').innerHTML = `<div class="rc titulo suspense"><div class="tambor">🥁</div><h2>E quem venceu foi…</h2></div>`; som.sfx('rufar'); mostrar('telaFesta'); }

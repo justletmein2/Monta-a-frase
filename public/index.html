@@ -75,7 +75,8 @@
       <li>Cada <b>sentido novo</b> vale 1 ponto. Se só você achou, vale 2. Mudar a ordem sem mudar o sentido não conta.</li>
       <li>São <b>6 rodadas de 40 segundos</b>. Todo mundo recebe as mesmas palavras.</li>
       <li>Você tem <b>4 cartas bônus</b>, que são opcionais. Junte uma às palavras pra achar mais frases: ela fica presa à rodada em que você usar.</li>
-      <li>No final, dá pra <b>discordar</b> de até 3 frases dos outros. A frase cai se a maioria de quem não fez ela discordar.</li>
+      <li>No final, dá pra <b>discordar</b> de até 3 frases dos outros. A frase cai por voto da maioria, e quem fez conta como voto a favor. Em dois jogadores, basta o outro discordar.</li>
+      <li>Na recapitulação, a página passa quando todo mundo tocar em <b>Pronto</b>.</li>
       <li>Modo Atrapalhar: da 3ª rodada em diante, quem estiver em último escolhe alguém pra atrapalhar.</li>
     </ul>
   </details>
@@ -137,8 +138,8 @@
   <div class="recap-cab"><div id="recapSecao" class="recap-secao"></div><div id="recapPalavras" class="recap-palavras"></div></div>
   <div id="recapPalco" class="fr-lista"></div>
   <p id="recapAviso" class="sub"></p>
-  <div id="recapCtl" class="recap-ctl"><button id="btnVoltaPag" class="botao amarelo" aria-label="Rodada anterior">◀</button><button id="btnProxPag" class="botao rosa">Próxima ▶</button></div>
-  <p id="recapEspera" class="sub" hidden>O anfitrião passa as páginas</p>
+  <div id="recapCtl" class="recap-ctl"><button id="btnProxPag" class="botao rosa">Próxima ▶</button></div>
+  <p id="recapEspera" class="sub" role="status" hidden></p>
   <div id="reacoes" class="reacoes" aria-label="Reações"></div>
 </section>
 

@@ -50,7 +50,8 @@ export function lerFrases(frases, grupos, mao) {
 
 // ---------- placar com os votos ----------
 const resumo = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
-// jogadores: [{id, frases, contra: {chave: true}}]. Uma frase cai quando a maioria de quem NÃO fez ela discorda.
+// jogadores: [{id, frases, contra: {chave: true}}]. Uma frase cai quando a maioria de quem NÃO fez ela discorda;
+// quem fez conta como voto a favor (dois que fizeram a mesma não perdem pra um). Em dois jogadores, basta o outro.
 export function apurar(jogadores) {
   const ideias = new Map();
   for (const j of jogadores) for (const f of j.frases) {
@@ -63,7 +64,8 @@ export function apurar(jogadores) {
     x.autores.sort((a, b) => a.f.ms - b.f.ms || a.id.localeCompare(b.id));
     const outros = jogadores.filter(j => !x.autores.some(a => a.id === j.id));
     x.votos = outros.filter(j => j.contra?.[x.chave]).map(j => j.id);
-    x.precisa = Math.floor(outros.length / 2) + 1;
+    x.outros = outros.length;
+    x.precisa = jogadores.length <= 2 ? 1 : Math.max(Math.floor(outros.length / 2), x.autores.length) + 1;
     x.caiu = outros.length > 0 && x.votos.length >= x.precisa;
     x.vale = x.autores.length === 1 && jogadores.length > 1 ? 2 : 1;
     if (!x.caiu) for (const a of x.autores) pontos[a.id] += x.vale;
